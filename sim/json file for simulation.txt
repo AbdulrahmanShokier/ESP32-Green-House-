@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "author": "Optimized System",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-breadboard-mini",
+      "id": "bb1",
+      "top": 334.6,
+      "left": -184.8,
+      "attrs": { "color": "#deb953" }
+    },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -9.6, "left": 4.84, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -80,
+      "left": -120,
+      "attrs": { "temperature": "55.4" }
+    },
+    { "type": "wokwi-hc-sr04", "id": "ultra1", "top": -80, "left": 150, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot_soil", "top": 190.7, "left": -182.6, "attrs": {} },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 70.4,
+      "left": -335.2,
+      "attrs": {}
+    },
+    { "type": "wokwi-potentiometer", "id": "pot_rain", "top": 209.9, "left": 124.6, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led_light",
+      "top": -13.2,
+      "left": -245.8,
+      "attrs": { "color": "red", "label": "Light" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_irrig",
+      "top": 82.8,
+      "left": 282.2,
+      "attrs": { "color": "blue", "label": "Irrigation" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_tank",
+      "top": 121.2,
+      "left": -188.2,
+      "attrs": { "color": "green", "label": "Tank Pump" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "bb1:1t.a", "pot_soil:GND", "black", [ "v0" ] ],
+    [ "led_tank:C", "bb1:1t.a", "black", [ "v0", "h-57.2", "v192" ] ],
+    [ "ldr1:GND", "bb1:1t.a", "black", [ "h-96", "v249.2" ] ],
+    [ "dht1:GND", "bb1:1t.a", "black", [ "v281.9", "h-87" ] ],
+    [ "pot_rain:GND", "bb1:1t.a", "black", [ "v28.8", "h-336" ] ],
+    [ "led_light:C", "bb1:1t.b", "black", [ "v0" ] ],
+    [ "led_irrig:C", "bb1:1t.b", "black", [ "v345.6", "h-498.8", "v-115.2" ] ],
+    [ "ultra1:GND", "bb1:1t.b", "black", [ "v475.1", "h-472.1", "v-134.4" ] ],
+    [ "pot_soil:VCC", "bb1:10t.a", "red", [ "v-9.6", "h37.6" ] ],
+    [ "ldr1:VCC", "bb1:10t.a", "red", [ "h0" ] ],
+    [ "pot_rain:VCC", "bb1:10t.a", "red", [ "v48", "h-260" ] ],
+    [ "ultra1:VCC", "bb1:10t.a", "red", [ "v302.3", "h-288.5" ] ],
+    [ "dht1:VCC", "bb1:10t.a", "red", [ "v0" ] ],
+    [ "esp:5V", "bb1:10t.a", "red", [ "h0" ] ],
+    [ "esp:GND.2", "bb1:1t.a", "black", [ "v0", "h9.6", "v278.4", "h-297.6" ] ],
+    [ "dht1:SDA", "esp:4", "green", [ "v-63.7", "h220.3", "v153.6" ] ],
+    [ "pot_soil:SIG", "esp:35", "green", [ "v0" ] ],
+    [ "ldr1:AO", "esp:32", "green", [ "h134.4", "v-39.1" ] ],
+    [ "ultra1:TRIG", "esp:26", "green", [ "v0" ] ],
+    [ "ultra1:ECHO", "esp:27", "green", [ "v0" ] ],
+    [ "led_light:A", "esp:25", "green", [ "v28.8", "h220.8", "v38.4" ] ],
+    [ "led_irrig:A", "esp:33", "green", [ "v0", "h28.8", "v-48" ] ],
+    [ "led_tank:A", "esp:14", "green", [ "v0" ] ],
+    [ "pot_rain:SIG", "esp:34", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
